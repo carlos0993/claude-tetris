@@ -43,6 +43,20 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
 - **Modo oscuro / claro**: botón junto al título; arranca en oscuro y recuerda la preferencia (`localStorage`).
+- **Pieza tuerca** (3×3 con el centro vacío) como reto extra.
+- **Piezas especiales (Power-Ups)**: ver abajo.
+
+### Piezas especiales
+
+Cada **5 líneas** completadas, la siguiente pieza es especial (elegida al azar). Se reconoce por su borde brillante pulsante y su ícono; en el panel, la barra **ESPECIAL** indica cuántas líneas faltan. El efecto se activa al fijarse la pieza:
+
+| Poder         | Efecto                                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 💣 Bomba      | Destruye el área 3×3 alrededor del centro de la pieza. +10 × nivel por bloque.                                             |
+| ⚡ Rayo       | Limpia la fila y la columna del bloque central (en cruz). La fila cuenta como línea; +10 × nivel por bloque de la columna. |
+| 🎨 Tinte      | Elige un color del tablero: sus bloques se disuelven (+25 × nivel cada uno) y lo de encima baja a ocupar el hueco.         |
+| ⬇️ Gravedad   | Todos los bloques caen hasta compactar los huecos; las líneas que se formen se eliminan (combos de más de 4 suman extra).  |
+| ❄️ Congelar   | Detiene la caída automática 5 segundos (borde de hielo y temporizador). Puedes mover, rotar y soltar la pieza con calma.    |
 
 ---
 

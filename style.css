@@ -153,6 +153,66 @@ body {
   border-radius: 4px;
 }
 
+/* ---- Piezas especiales ---- */
+.progress {
+  height: 8px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff7043, #fff176, #f06292, #b388ff, #81d4fa);
+  transition: width 0.3s ease;
+}
+
+.progress.ready .progress-fill {
+  animation: special-pulse 0.7s ease-in-out infinite alternate;
+}
+
+.special-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#board {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Congelar activo: borde de hielo */
+#board.frozen {
+  border-color: #81d4fa;
+  box-shadow: 0 0 0 2px #81d4fa, 0 0 32px rgba(129, 212, 250, 0.7);
+}
+
+/* Sacudida al activar un poder */
+#board.shake {
+  animation: board-shake 0.3s ease-out;
+}
+
+@keyframes board-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 2px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, 3px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+@keyframes special-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #board.shake,
+  .progress.ready .progress-fill {
+    animation: none;
+  }
+}
+
 /* ---- Controles ---- */
 .controls ul {
   list-style: none;
